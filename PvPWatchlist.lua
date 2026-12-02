@@ -1,4 +1,4 @@
--- PvP Watchlist 1.6.0 (WoW: Forever). Until 1.3.0 it was called killonsight.
+-- PvP Watchlist 1.6.1 (WoW: Forever). Until 1.3.0 it was called killonsight.
 -- Marks whoever attacks you first in world PvP and warns you when they show up again.
 -- Also says in the chat when an enemy player you attacked dies (kill alert, no sound).
 -- Texts live in Locales.lua (Portuguese and English). Addon icon in media/icon.tga.
@@ -150,6 +150,13 @@ end
 
 local function say(msg)
     DEFAULT_CHAT_FRAME:AddMessage("|cffff4040[" .. L.TAG .. "]|r " .. msg)
+end
+
+-- The loaded line, same text as say(), through print(): the game's print handler puts it in
+-- the same chat frame, and an addon that quiets what is printed while loading (Fel Reminder
+-- does) can drop it. A chat frame's AddMessage cannot be caught without tainting the chat.
+local function sayLoaded(msg)
+    print("|cffff4040[" .. L.TAG .. "]|r " .. msg)
 end
 
 local function debug(msg)
@@ -1299,7 +1306,7 @@ f:SetScript("OnEvent", function(self, event, ...)
         if not ok then debug(string.format(L.DBG_OPTIONS_FAILED, tostring(err))) end
         local okM, errM = pcall(buildMinimapButton)
         if not okM then debug(string.format(L.DBG_MINIMAP_FAILED, tostring(errM))) end
-        say(string.format(L.LOADED, markedCount()))
+        sayLoaded(string.format(L.LOADED, markedCount()))
         return
     end
     if not db then return end

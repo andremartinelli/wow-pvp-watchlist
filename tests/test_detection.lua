@@ -75,12 +75,24 @@ units.player = { name = "Jogador", isPlayer = true }
 local ns = {}
 assert(loadfile("Locales.lua"))("PvPWatchlist", ns)
 local chunk = assert(loadfile("PvPWatchlist.lua"))
+-- In the game print() goes through the print handler to the chat frame; here the addon gets
+-- that print, and the test's own print stays on the terminal. printed: what went through it.
+local printed = {}
+setfenv(chunk, setmetatable({
+  print = function(...)
+    local text = table.concat({ ... }, " ")
+    table.insert(printed, text)
+    DEFAULT_CHAT_FRAME:AddMessage(text)
+  end,
+}, { __index = _G, __newindex = _G }))
 chunk("PvPWatchlist", ns)
 assert(loadfile("Share.lua"))("PvPWatchlist", ns) -- no addon message API here: sharing stays idle
 fire("ADDON_LOADED", "killonsight")
 check(not PvPWatchlistDB, "ignores ADDON_LOADED from another addon (killonsight)")
 fire("ADDON_LOADED", "PvPWatchlist")
 check(has("^%[PvPW%] carregado: 0"), "loads with 0 marked and the [PvPW] prefix")
+check(#printed == 1 and printed[1]:find("carregado: 0", 1, true) ~= nil,
+  "the loaded line goes through print(), so an addon that quiets prints while loading can drop it")
 check(SLASH_PVPWATCHLIST1 == "/pvpw" and SLASH_PVPWATCHLIST2 == nil, "/pvpw registered; /kos only after login")
 fire("PLAYER_LOGIN")
 check(SLASH_PVPWATCHLIST2 == "/kos", "/kos is free: becomes a shortcut on login")
