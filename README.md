@@ -16,6 +16,7 @@ Addon for **WoW: Forever**. It marks with a skull whoever attacks you first in w
 - Can do an emote at the attacker (`/no`, `/rude`, `/laugh`...).
 - Tells you in your chat, with no sound, when an enemy you attacked dies, even after your own death (see **Kill alert**).
 - Has a minimap button, an entry in the addons menu and a settings screen under **Options > AddOns > PvP Watchlist**.
+- Says it loaded, with how many players are marked, through `print()`, so an addon that quiets what addons print while loading (such as Fel Reminder) can hide that line.
 - Works in English and Portuguese. The language follows the game client, or you can pick one in the settings.
 
 ## How it finds out who attacked you

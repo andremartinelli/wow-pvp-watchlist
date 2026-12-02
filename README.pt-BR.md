@@ -16,6 +16,7 @@ Addon para **WoW: Forever**. Marca com uma caveira quem te ataca primeiro no PvP
 - Pode fazer um emote no atacante (`/no`, `/rude`, `/laugh`...).
 - Avisa no seu chat, sem som, quando um inimigo que você atacou morre, inclusive depois da sua morte (veja **Aviso de abate**).
 - Tem botão no minimapa, entrada no menu de addons e tela de configurações em **Opções > AddOns > PvP Watchlist**.
+- Avisa que carregou, com quantos jogadores estão marcados, por `print()`, então um addon que cala o que os addons escrevem ao carregar (como o Fel Reminder) consegue esconder essa linha.
 - Funciona em português e em inglês. O idioma segue o do jogo ou pode ser escolhido nas configurações.
 
 ## Como ele descobre quem te atacou

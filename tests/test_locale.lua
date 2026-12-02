@@ -136,6 +136,10 @@ local ns = {}
 SLASH_KILLONSIGHT1 = "/kos" -- another addon (the old killonsight or Kill on Sight) already uses /kos
 assert(loadfile("Locales.lua"))("PvPWatchlist", ns)
 local chunk = assert(loadfile("PvPWatchlist.lua"))
+-- In the game print() goes through the print handler to the chat frame (the loaded line uses it).
+setfenv(chunk, setmetatable({
+  print = function(...) DEFAULT_CHAT_FRAME:AddMessage(table.concat({ ... }, " ")) end,
+}, { __index = _G, __newindex = _G }))
 chunk("PvPWatchlist", ns)
 assert(loadfile("Share.lua"))("PvPWatchlist", ns)
 fire("ADDON_LOADED", "PvPWatchlist")
